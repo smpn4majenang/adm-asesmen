@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrasi Asesmen - SMPN 4 Majenang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <header class="bg-gradient-to-br from-blue-800 to-blue-500 text-white shadow-lg pt-8 pb-4">
+    <div class="container mx-auto px-4 text-center">
+      <div class="inline-flex bg-white p-3 rounded-full shadow-inner mb-3">
+        <i class="fas fa-clipboard-check text-blue-700 text-3xl"></i>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-bold">ADMINISTRASI ASESMEN</h1>
+      <p class="text-blue-100 uppercase tracking-widest text-lg md:text-xl font-semibold mt-2">SMP Negeri 4 Majenang</p>
+      <p class="text-blue-100 tracking-widest text-base md:text-lg font-medium mt-1">ASTS 1 TP 2026/2027</p>
+    </div>
+    <nav class="container mx-auto px-4 mt-8 flex justify-center gap-2" aria-label="Navigasi utama">
+      <button class="tab-button bg-white text-blue-800 font-bold px-5 py-2 rounded-t-lg" data-tab="menu">Menu Utama</button>
+      <button class="tab-button text-blue-100 px-5 py-2 rounded-t-lg" data-tab="absensi">Input Absensi</button>
+      <button class="tab-button text-blue-100 px-5 py-2 rounded-t-lg" data-tab="rekap">Rekap Absensi</button>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-4 py-10 max-w-6xl">
+    <section id="tab-menu" class="tab-panel">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a class="card" href="https://drive.google.com/file/d/1sOs4mauZesLeh9IVyKUUXS2EBUV2OB9Y/view" target="_blank" rel="noopener noreferrer"><i class="fas fa-map-marked-alt text-blue-600"></i><span><b>Denah Ruang</b><small>Tata letak tempat duduk siswa</small></span></a>
+        <a class="card" href="https://drive.google.com/file/d/1cOyzBiCWFOFKHypRj858PHME7yeaIeek/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-clock text-amber-600"></i><span><b>Jadwal Pengawas</b><small>Informasi pengawas ruang</small></span></a>
+        <a class="card" href="https://drive.google.com/drive/folders/1Xyr2zHUbkAeeXXV-YCQN0kxNOQyeM52F?usp=drive_link" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open text-purple-600"></i><span><b>Folder Administrasi Asesmen</b><small>Akses dokumen administrasi</small></span></a>
+        <a class="card" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_bM8AOnVxheNXwX7GV2zsq6uZGcGFBWlYXsPeDXuGQ1xlS3jYghUm3f9KVsfxFs2EZcdh3StcYkG1/pubhtml?gid=1903389727&single=true" target="_blank" rel="noopener noreferrer"><i class="fas fa-key text-rose-600"></i><span><b>Kode Admin Ruang</b><small>Daftar kode otorisasi</small></span></a>
+        <a class="card" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQRcoLvsHCpTfOm8GEPHIoY7gJKsiVtS6BfNbeOqauJ4CHfEa_s0gkvOyq0-QEXgEeq8T4WiQcCKCbC/pubhtml?gid=1080550674&single=true" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-circle text-green-600"></i><span><b>Akun Guru</b><small>Informasi akun pendidik</small></span></a>
+      </div>
+    </section>
+
+    <section id="tab-absensi" class="tab-panel hidden max-w-4xl mx-auto bg-white shadow-2xl overflow-hidden rounded-3xl border-t-8 border-blue-600">
+      <div class="bg-gradient-to-br from-blue-900 to-blue-700 py-10 px-8 text-center text-white">
+        <h2 class="text-3xl md:text-4xl font-extrabold uppercase tracking-widest mb-2 text-yellow-400">Input Absensi</h2>
+        <div class="h-1.5 w-24 bg-white rounded-full mx-auto mb-4"></div>
+        <p class="text-xl font-bold tracking-tight">ASTS 1 TP 2026/2027</p>
+      </div>
+      <form id="attendance-form" class="p-8 md:p-12 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+          <label class="form-group"><span class="form-label"><i class="fas fa-calendar-days"></i>Tanggal Pelaksanaan</span><input type="date" name="tanggal" required class="field"></label>
+          <label class="form-group"><span class="form-label"><i class="fas fa-book-open"></i>Mata Pelajaran</span><select name="mapel" required class="field"><option value="">Pilih Mata Pelajaran</option><option>Bahasa Indonesia</option><option>Bahasa Inggris</option><option>Bahasa Jawa</option><option>Ilmu Pengetahuan Alam</option><option>Ilmu Pengetahuan Sosial</option><option>Informatika</option><option>Matematika</option><option>Pendidikan Agama & Budi Pekerti</option><option>Pendidikan Pancasila</option><option>Penjasorkes</option><option>Seni Budaya</option></select></label>
+          <label class="form-group"><span class="form-label"><i class="fas fa-clock"></i>Sesi</span><select name="sesi" required class="field"><option value="">Pilih Sesi</option><option value="1">Sesi 1</option><option value="2">Sesi 2</option></select></label>
+          <label class="form-group"><span class="form-label"><i class="fas fa-building"></i>Ruang</span><select name="ruang" id="ruang" required class="field"><option value="">Pilih Ruang</option></select></label>
+          <label class="form-group"><span class="form-label"><i class="fas fa-circle-check"></i>Keterangan</span><select name="keterangan" required class="field text-red-600"><option value="">Pilih Keterangan</option><option>Sakit</option><option>Ijin</option><option>Tanpa Keterangan</option><option>Sebab Lainnya</option></select></label>
+          <label class="form-group md:col-span-2"><span class="form-label"><i class="fas fa-user"></i>Nama Murid</span><select name="nama" id="nama" required disabled class="field"><option value="">Pilih Ruang Dahulu</option></select></label>
+          <label class="form-group md:col-span-2"><span class="form-label"><i class="fas fa-graduation-cap"></i>Kelas</span><select name="kelas" id="kelas" required disabled class="field"><option value="">Pilih Ruang Dahulu</option></select></label>
+        </div>
+        <p id="form-message" class="hidden text-center p-5 rounded-2xl text-base font-bold"></p>
+        <button type="submit" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-black py-5 rounded-2xl shadow-2xl shadow-blue-200 transform active:scale-[0.97] transition-all duration-200 text-xl uppercase tracking-widest">Simpan Data Sekarang</button>
+      </form>
+    </section>
+
+    <section id="tab-rekap" class="tab-panel hidden">
+      <div class="flex items-center justify-between mb-6"><div><h2 class="text-2xl font-bold">Rekap Absensi</h2><p class="text-slate-500 text-sm">Data dari database Google Sheets.</p></div><button id="refresh" class="text-blue-700 font-semibold"><i class="fas fa-sync-alt mr-2"></i>Segarkan</button></div>
+      <div id="summary" class="grid grid-cols-3 gap-3 mb-6"></div>
+      <div class="bg-white rounded-2xl shadow overflow-auto"><table class="w-full text-sm"><thead class="bg-slate-800 text-white"><tr><th class="p-3 text-left">Waktu Input</th><th class="p-3 text-left">Tanggal</th><th class="p-3 text-left">Mata Pelajaran</th><th class="p-3 text-left">Sesi</th><th class="p-3 text-left">Ruang</th><th class="p-3 text-left">Nama/Kelas</th><th class="p-3 text-left">Keterangan</th></tr></thead><tbody id="rekap-body"></tbody></table></div>
+    </section>
+  </main>
+
+  <footer class="text-center text-slate-400 text-xs py-8">PANITIA ASESMEN SMPN 4 MAJENANG</footer>
+  <style>
+    .card{display:flex;align-items:flex-start;gap:1rem;background:#fff;border:1px solid #e2e8f0;border-radius:1rem;padding:1.5rem;box-shadow:0 1px 2px #0000000d;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 20px #00000012}.card i{font-size:1.5rem}.card span{display:grid;gap:.25rem}.card small{color:#64748b}.form-group{display:flex;flex-direction:column}.form-label{display:flex;align-items:center;color:#1d4ed8;font-size:1.125rem;font-weight:800;margin-bottom:.5rem;letter-spacing:-.025em}.form-label i{width:1.25rem;margin-right:.5rem}.field{width:100%;padding:1rem;background:#f8fafc;border:2px solid #e2e8f0;border-radius:.75rem;font-weight:600;color:#1e293b;transition:all .2s}.field:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 4px #dbeafe}.field:disabled{opacity:.5;cursor:not-allowed}
+  </style>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    document.querySelectorAll('.tab-button').forEach((button) => button.addEventListener('click', () => {
+      document.querySelectorAll('.tab-button').forEach((item) => item.className = 'tab-button text-blue-100 px-5 py-2 rounded-t-lg');
+      button.className = 'tab-button bg-white text-blue-800 font-bold px-5 py-2 rounded-t-lg';
+      document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+      $('#tab-' + button.dataset.tab).classList.remove('hidden');
+      if (button.dataset.tab === 'rekap') loadRekap();
+    }));
+
+    $('#attendance-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = Object.fromEntries(new FormData(form).entries());
+      $('#form-message').textContent = 'Menyimpan...';
+      google.script.run.withSuccessHandler((result) => {
+        $('#form-message').textContent = result.message;
+        $('#form-message').className = 'text-sm text-emerald-600';
+        form.reset();
+      }).withFailureHandler((error) => {
+        $('#form-message').textContent = error.message;
+        $('#form-message').className = 'text-sm text-red-600';
+      }).submitAbsensi(data);
+    });
+
+    const masterCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTtq-fMJhPykM0c58fA8zTrzCUgqGuA76FxllvY_Q12x9jSX-GjK0VcBnkVf0ZLyjfOtjwioNn78LB5/pub?output=csv';
+    let masterData = [];
+    function parseCsvLine(line) { return line.split(/,(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)/).map((item) => item.replace(/^\"|\"$/g, '').trim()); }
+    fetch(masterCsvUrl).then((response) => response.text()).then((csv) => {
+      masterData = csv.split(/\r?\n/).slice(1).map(parseCsvLine).map((row) => ({ nama: row[2], kelas: row[3], ruang: row[6] })).filter((item) => item.nama && item.ruang);
+      const rooms = [...new Set(masterData.map((item) => item.ruang))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+      $('#ruang').innerHTML = '<option value="">Pilih Ruang</option>' + rooms.map((room) => `<option>${room}</option>`).join('');
+    }).catch(() => { $('#ruang').innerHTML = '<option value="">Gagal memuat ruang</option>'; });
+    $('#ruang').addEventListener('change', (event) => {
+      const rows = masterData.filter((item) => item.ruang === event.target.value);
+      $('#nama').innerHTML = '<option value="">Pilih Nama</option>' + rows.map((item) => `<option>${item.nama}</option>`).join('');
+      $('#kelas').innerHTML = '<option value="">Pilih Kelas</option>' + [...new Set(rows.map((item) => item.kelas))].map((item) => `<option>${item}</option>`).join('');
+      $('#nama').disabled = !rows.length; $('#kelas').disabled = !rows.length;
+    });
+
+    function loadRekap() {
+      $('#rekap-body').innerHTML = '<tr><td colspan="7" class="p-4 text-center">Memuat data...</td></tr>';
+      google.script.run.withSuccessHandler(renderRekap).withFailureHandler((error) => {
+        $('#rekap-body').innerHTML = '<tr><td colspan="7" class="p-4 text-center text-red-600">' + error.message + '</td></tr>';
+      }).getDashboardData();
+    }
+
+    function renderRekap(data) {
+      $('#summary').innerHTML = [['Total', data.total], ['Hadir', data.hadir], ['Tidak Hadir', data.tidakHadir]].map((item) => `<div class="bg-white rounded-xl p-4 shadow"><div class="text-slate-500 text-xs">${item[0]}</div><b class="text-2xl">${item[1]}</b></div>`).join('');
+      $('#rekap-body').innerHTML = data.rows.length ? data.rows.map((row) => `<tr class="border-b"><td class="p-3">${formatDate(row.timestamp)}</td><td class="p-3">${row.tanggal}</td><td class="p-3">${row.mapel}</td><td class="p-3">${row.sesi}</td><td class="p-3">${row.ruang}</td><td class="p-3">${row.nama} (${row.kelas})</td><td class="p-3">${row.keterangan}</td></tr>`).join('') : '<tr><td colspan="7" class="p-4 text-center text-slate-500">Belum ada data.</td></tr>';
+    }
+    function formatDate(value) { return value ? new Date(value).toLocaleString('id-ID') : '-'; }
+    $('#refresh').addEventListener('click', loadRekap);
+  </script>
+</body>
+</html>

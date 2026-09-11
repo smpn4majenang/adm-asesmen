@@ -140,9 +140,17 @@
 
     function renderRekap(data) {
       $('#summary').innerHTML = [['Total', data.total], ['Hadir', data.hadir], ['Tidak Hadir', data.tidakHadir]].map((item) => `<div class="bg-white rounded-xl p-4 shadow"><div class="text-slate-500 text-xs">${item[0]}</div><b class="text-2xl">${item[1]}</b></div>`).join('');
-      $('#rekap-body').innerHTML = data.rows.length ? data.rows.map((row) => `<tr class="border-b"><td class="p-3">${formatDate(row.timestamp)}</td><td class="p-3">${row.tanggal}</td><td class="p-3">${row.mapel}</td><td class="p-3">${row.sesi}</td><td class="p-3">${row.ruang}</td><td class="p-3">${row.nama} (${row.kelas})</td><td class="p-3">${row.keterangan}</td></tr>`).join('') : '<tr><td colspan="7" class="p-4 text-center text-slate-500">Belum ada data.</td></tr>';
+      $('#rekap-body').innerHTML = data.rows.length ? data.rows.map((row) => `<tr class="border-b"><td class="p-3">${formatDate(row.timestamp)}</td><td class="p-3">${formatTanggal(row.tanggal)}</td><td class="p-3">${row.mapel}</td><td class="p-3">${row.sesi}</td><td class="p-3">${row.ruang}</td><td class="p-3">${row.nama} (${row.kelas})</td><td class="p-3">${row.keterangan}</td></tr>`).join('') : '<tr><td colspan="7" class="p-4 text-center text-slate-500">Belum ada data.</td></tr>';
     }
     function formatDate(value) { return value ? new Date(value).toLocaleString('id-ID') : '-'; }
+    function formatTanggal(value) {
+      if (!value) return '-';
+      const parts = String(value).split('-');
+      if (parts.length !== 3) return value;
+      const [year, month, day] = parts;
+      const date = new Date(Number(year), Number(month) - 1, Number(day));
+      return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
     $('#refresh').addEventListener('click', loadRekap);
   </script>
 </body>
